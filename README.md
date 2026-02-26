@@ -17,8 +17,3 @@ Console project that simulates unstable external calls and applies resilience po
 ```bash
 dotnet run --project src/Polly-Resilience/Polly.ResilienceDemo.csproj
 ```
-
-## Interview Talking Points
-- Policy ordering and why fallback is outermost.
-- Differences between transient vs permanent failures.
-- Risks of retrying non-idempotent operations.
