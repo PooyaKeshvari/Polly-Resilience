@@ -17,18 +17,18 @@ public static class ResiliencePolicyBuilder
                 onRetry: (exception, delay, retryAttempt, _) =>
                 {
                     Console.WriteLine(
-                        $"Retry #{retryAttempt} after {delay.TotalMilliseconds}ms because: {exception.Message}");
+                        $"Retry #{retryAttempt} after {delay.TotalMilliseconds}ms because: {exception.Exception.Message}");
                 });
 
         IAsyncPolicy<string> circuitBreakerPolicy = Policy<string>
             .Handle<HttpRequestException>()
             .Or<TimeoutRejectedException>()
             .CircuitBreakerAsync(
-                exceptionsAllowedBeforeBreaking: 2,
-                durationOfBreak: TimeSpan.FromSeconds(5),
+                handledEventsAllowedBeforeBreaking: 2,
+                durationOfBreak: TimeSpan.FromSeconds(2),
                 onBreak: (exception, breakDelay) =>
                 {
-                    Console.WriteLine($"Circuit OPEN for {breakDelay.TotalSeconds}s due to: {exception.Message}");
+                    Console.WriteLine($"Circuit OPEN for {breakDelay.TotalSeconds}s due to: {exception.Exception.Message}");
                 },
                 onReset: () => Console.WriteLine("Circuit CLOSED. Calls are allowed again."));
 

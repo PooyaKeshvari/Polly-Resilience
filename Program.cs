@@ -8,8 +8,8 @@ var runner = new ResilienceDemoRunner(service, resiliencePolicy);
 
 var options = new ResilienceRunOptions
 {
-    TotalCalls = ParseArg(args, index: 0, fallback: 10, min: 1, max: 50),
-    DelayBetweenCallsMs = ParseArg(args, index: 1, fallback: 400, min: 0, max: 5000)
+    TotalCalls = ParseArg(args, index: 0, fallback: 15, min: 1, max: 50),
+    DelayBetweenCallsMs = ParseArg(args, index: 1, fallback: 500, min: 0, max: 5000)
 };
 
 var summary = await runner.RunAsync(options, CancellationToken.None);
